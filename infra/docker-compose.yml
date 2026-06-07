@@ -1,0 +1,25 @@
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audioverse-audiobookshelf
+    restart: unless-stopped
+    ports:
+      - "13378:80"
+    volumes:
+      - ./data/audiobooks:/audiobooks
+      - ./data/podcasts:/podcasts
+      - ./data/config:/config
+      - ./data/metadata:/metadata
+
+  tts-worker:
+    build:
+      context: ../workers/tts
+    container_name: audioverse-tts-worker
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env.local
+    volumes:
+      - ./data/tts-models:/models
+      - ./data/tts-work:/work
